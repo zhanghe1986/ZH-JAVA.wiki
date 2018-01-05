@@ -8,3 +8,4 @@ $git commit -m "add a file"
 $git status 
 $git diff [the file] 
 $git checkout [the file]
+$git log
