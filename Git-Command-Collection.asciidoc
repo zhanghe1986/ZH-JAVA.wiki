@@ -1,1 +1,10 @@
-w
+1. Create a repository 
+$mkdir git 
+$git init
+
+$git add [the file] 
+$git commit -m "add a file"
+
+$git status 
+$git diff [the file] 
+$git checkout [the file]
