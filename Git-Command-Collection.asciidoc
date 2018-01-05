@@ -85,3 +85,6 @@ git reset --hard 8564333
 
 24、查看所有操作记录
 git reflog
+
+25、see all files of current direct in warehouse
+$git ls-files
