@@ -1,58 +1,58 @@
-1、设置用户名称和电子邮件地址
-git config --global user.name "example"
-git config --global user.email example@gmail.com
+Local warehouse operate command:
+1. Config user nam and e-mail address
+$git config --global user.name "example"
+$git config --global user.email example@gmail.com
 
-2、在工作目录中初始化新仓库
-git init
+2. Init the warehouse in a work direct
+$git init
 
-3、从现有仓库克隆
-git clone git://github.com/schacon/grit.git
+3. Clone target-warehouse to current direct
+$git clone git://github.com/schacon/grit.git
 
-4、从现有仓库克隆并重命名
-git clone git://github.com/schacon/grit.git mygrit
+4. Clone and re-name target-warehouse to current direct
+$git clone git://github.com/schacon/grit.git mygrit
 
-5、检查当前文件状态
-git status
+5. Check current status of direct in warehouse
+$git status
 
-6、跟踪新文件
-git add README
+6. Add file to work cache
+$git add README.txt
 
-7、暂存已修改文件
-git add README
+7. Commit files to local warehouse from work cache
+$git commit
+$git commit -m "first commit"
 
-8、忽略某些文件：创建一个名为.gitignore的文件，列出要忽略的文件模式。例如：
-$ cat .gitignore
-*.[oa]
-*~
+8. Create a direct
+$mkdir testgit
 
-9、查看尚未暂存的文件更新
-git diff
+9. Create a file
+$touch readme.txt
 
-10、查看已暂存的文件和上次提交时的快照之间的差异
-git diff --cached
-git diff --staged
+10、Display different content between current direct and local warehouse
+$git diff
 
-11、提交更新
-git commit
-git commit -m "first commit"
+11. 查看已暂存的文件和上次提交时的快照之间的差异
+$git diff --cached
+$git diff --staged
 
-12、暂存并提交
-git commit -a -m 'added new benchmarks'
+12. Display whole directs and files of current direct in local warehouse
+$git ls-files
 
 13、从工作目录中删除文件并移出暂存区，如果目标文件已修改并已经暂存，需加-f参数
-git rm -f README
+$git rm -f README
 
 14、仅从跟踪清单中删除文件
-git rm --cached readme.txt
+$git rm --cached readme.txt
 
 15、递归删除当前目录及其子目录中所有~结尾的文件
-git rm \*~
+$git rm \*~
 
 16、重命名文件并暂存
-git mv file_from file_to
+$git mv file_from file_to
 
 17、查看提交历史
-git log
+$git log
+$git reflog
 
 18、git log 参数含义
 -p : 展开显示每次提交的内容差异
@@ -82,9 +82,3 @@ git reset --hard HEAD^
 
 24、回退到某一版本
 git reset --hard 8564333
-
-24、查看所有操作记录
-git reflog
-
-25、See all files and directs of current direct in warehouse
-$git ls-files
