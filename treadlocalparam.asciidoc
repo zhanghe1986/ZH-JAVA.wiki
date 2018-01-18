@@ -1,0 +1,81 @@
+package com.zh.treadloacal;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * TreadLocalParam is a tool class that is used to test treadlocal.
+ * */
+public class TreadLocalParam {
+
+	private final static ThreadLocal<Map<String, Object>> TREADLOCAL = new ThreadLocal<Map<String, Object>>();
+	
+	/**
+	 * Create a local tread variable.
+	 * @author zhanghe10
+	 * */
+	public TreadLocalParam() {
+	}
+	
+	/**
+	 * Add parameter into TREADLOCAL
+	 * @author zhanghe10
+	 * @param key
+	 * @param value
+	 * */
+	public Object addTreadLocalParam(String key, Object value) {
+		Map<String, Object> treadLocalMap = TREADLOCAL.get();
+		if(treadLocalMap == null) {
+			treadLocalMap = new HashMap<String, Object>();
+			TREADLOCAL.set(treadLocalMap);
+		}
+		return treadLocalMap.put(key, value);
+	}
+	
+	/**
+	 * Get parameter from TREADLOCAL by key
+	 * @author zhanghe10
+	 * @param key
+	 * */
+	public Object getTreadLocalParam(String key) {
+		Map<String, Object> treadLocalMap = TREADLOCAL.get();
+		if(treadLocalMap == null) {
+			treadLocalMap = new HashMap<String, Object>();
+		}
+		return treadLocalMap.get(key);
+	}
+	
+	/**
+	 * Remove all parameters and <T> from TREADLOCAL
+	 * @author zhanghe10
+	 * */
+	public void removeTreadLocalParam() {
+		TREADLOCAL.remove();
+	}
+	
+}
+
+
+
+public static void testTreadLocalParam() {
+    	TreadLocalParam treadLocal = new TreadLocalParam();
+    	String key1 = "require";
+    	String key2 = "response";
+    	
+    	treadLocal.addTreadLocalParam(key1, "test-require");
+    	treadLocal.addTreadLocalParam(key2, "test-response");
+    	
+    	Object value1 = treadLocal.getTreadLocalParam(key1);
+    	Object value2 = treadLocal.getTreadLocalParam(key2);
+    	
+    	System.out.println(String.valueOf(value1));
+    	System.out.println(String.valueOf(value2));
+    	
+    	treadLocal.removeTreadLocalParam();
+    	
+    	Object value3 = treadLocal.getTreadLocalParam(key1);
+    	Object value4 = treadLocal.getTreadLocalParam(key2);
+    	
+    	System.out.println(String.valueOf(value3));
+    	System.out.println(String.valueOf(value4));
+    }
