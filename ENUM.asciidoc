@@ -1,0 +1,13 @@
+public static enum DATA_TYPE {
+   A,
+   B,
+   C,
+   D,
+   E
+}
+
+对象: entity
+对象中包含属性DATA_TYPE dataType
+以对象为数据包存放堵塞队列中, 进程获取堵塞队列数据包, 通过对象属性DATA_TYPE进行判断逻辑.
+
+switch case 或 if else 都可以直接使用枚举进行判断选择
