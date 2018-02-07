@@ -1,9 +1,12 @@
+public class ResourceTypeConstants {
+
 public static enum DATA_TYPE {
    A,
    B,
    C,
    D,
    E
+}
 }
 
 对象: entity
