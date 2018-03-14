@@ -1,0 +1,176 @@
+ScheduleExecute类
+
+package com.gc.action;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.quartz.CronTrigger;
+import org.quartz.JobDetail;
+import org.quartz.Scheduler;
+import org.quartz.impl.StdSchedulerFactory;
+
+import com.gc.task.AuditQuarztTask;
+import com.gc.task.CollectTask;
+
+/**
+ * Quartz
+ * 0 0 12 * * ? 每天12点触发 
+ * 0 15 10 ? * * 每天10点15分触发 
+ * 0 15 10 * * ? 每天10点15分触发 
+ * 0 15 10 * * ? * 每天10点15分触发 
+ * 0 15 10 * * ? 2005 2005年每天10点15分触发 
+ * 0 * 14 * * ? 每天下午的 2点到2点59分每分触发 
+ * 0 0/5 14 * * ? 每天下午的 2点到2点59分(整点开始，每隔5分触发) 
+ * 0 0/5 14,18 * * ? 每天下午的 2点到2点59分(整点开始，每隔5分触发)  
+ * 0 0-5 14 * * ? 每天下午的 2点到2点05分每分触发 
+ * 0 10,44 14 ? 3 WED 3月分每周三下午的 2点10分和2点44分触发 （特殊情况，在一个时间设置里，执行两次或                                                             两次以上的情况） 
+ * 0 59 2 ? * FRI 每周5凌晨2点59分触发 
+ * 0 15 10 ? * MON-FRI 从周一到周五每天上午的10点15分触发 
+ * 0 15 10 15 * ? 每月15号上午10点15分触发 
+ * 0 15 10 L * ? 每月最后一天的10点15分触发 
+ * 0 15 10 ? * 6L 每月最后一周的星期五的10点15分触发 
+ * 0 15 10 ? * 6L 2002-2005 从2002年到2005年每月最后一周的星期五的10点15分触发 
+ * 0 15 10 ? * 6#3 每月的第三周的星期五开始触发 
+ * 0 0 12 1/5 * ? 每月的第一个中午开始每隔5天触发一次 
+ * 0 11 11 11 11 ? 每年的11月11号 11点11分触发(光棍节)
+ * 0 51 15 26 4 ? 2016 2016年4月26日15点51分出发
+ * */
+public class ScheduleExecute implements Runnable{
+
+	private static Scheduler scheduler_1;
+	private static Scheduler scheduler_2;
+	private static Map<String, Class> memoryCollection = new HashMap<String, Class>();
+	
+	@SuppressWarnings("static-access")
+	@Override
+	public void run() {
+		memoryCollection.put("CollectTask", CollectTask.class);
+		memoryCollection.put("AuditQuarztTask", AuditQuarztTask.class);
+		try {
+			JobDetail jobDetail_1 = new JobDetail("myJob_1", scheduler_1.DEFAULT_GROUP, memoryCollection.get("CollectTask"));
+			CronTrigger trigger_1 = new CronTrigger("myTrigger_1", "test", "*/1 * * * * ?");
+			scheduler_1 = new StdSchedulerFactory().getScheduler();
+			scheduler_1.scheduleJob(jobDetail_1, trigger_1);
+			
+			JobDetail jobDetail_2 = new JobDetail("myJob_2", scheduler_2.DEFAULT_GROUP, memoryCollection.get("AuditQuarztTask"));
+			CronTrigger trigger_2 = new CronTrigger("myTrigger_2", "test", "*/1 * * * * ?");
+			scheduler_2 = new StdSchedulerFactory().getScheduler();
+			scheduler_2.scheduleJob(jobDetail_2, trigger_2);
+			
+			scheduler_1.start();
+			scheduler_2.start();
+		}catch(Exception e) {
+			System.out.println(e);
+		}
+		
+	}
+	
+	public static void stop() throws Exception {
+		scheduler_1.shutdown();
+		scheduler_2.shutdown();
+	}
+}
+
+
+
+TaskExecute类
+package com.gc.action;
+
+import java.util.Timer;
+
+import com.gc.task.AuditTask;
+
+/**
+ * Timer
+ * TaskExecute is running depends on jdk
+ * */
+public class TaskExecute implements Runnable {
+	
+	@Override
+	public void run() {
+		Timer timer = new Timer();
+		timer.schedule(new AuditTask(), 0, 1*1000);
+	}
+}
+
+
+
+AuditQuarztTask类
+package com.gc.task;
+
+import org.quartz.Job;
+import org.quartz.JobExecutionContext;
+import org.quartz.JobExecutionException;
+
+public class AuditQuarztTask implements Job {
+	private static int count = 0;
+	
+	@Override
+	public void execute(JobExecutionContext context) throws JobExecutionException {
+		count++;
+		System.out.println("[CollectTask]auto to audit data. " + count);
+	}
+}
+
+
+AuditTask类
+package com.gc.task;
+
+import java.util.TimerTask;
+
+/**
+ * Timer
+ * */
+public class AuditTask extends TimerTask {
+	
+	private static int count = 0;
+	
+	@Override
+	public void run() {
+		count++;
+		System.out.println("[AuditTask]auto to audit data. " + count);
+	}
+}
+
+
+
+CollectTask类
+package com.gc.task;
+
+import org.quartz.Job;
+import org.quartz.JobExecutionContext;
+import org.quartz.JobExecutionException;
+
+/**
+ * Quartz
+ * */
+public class CollectTask implements Job {
+	private static int count = 0;
+	
+	@Override
+	public void execute(JobExecutionContext context) throws JobExecutionException {
+		count++;
+		System.out.println("[CollectTask]auto to collect data. " + count);
+	}
+}
+
+
+TestTimeTask类
+package com.gc.test;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import com.gc.action.ScheduleExecute;
+import com.gc.action.TaskExecute;
+
+public class TestTimeTask {
+
+	public static void main(String args[]) {
+		ExecutorService nspool = Executors.newSingleThreadExecutor();
+		/*nspool.execute(new TaskExecute());*/
+		nspool.execute(new ScheduleExecute());
+	}
+
+}
